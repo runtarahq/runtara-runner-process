@@ -1,0 +1,21 @@
+[package]
+name = "runtara-runner-process"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/runtarahq/runtara-runner-process"
+description = "A runtara runner: each workflow run in a sandboxed process of its own (seccomp, Landlock), on runtara's executor protocol"
+publish = false
+
+# runtara's crates are not published: they come from its repository, at the
+# revision revisions.env names (RUNTARA_REF). Keep both `rev`s equal to it.
+[dependencies]
+runtara-runner-sdk = { git = "https://github.com/runtarahq/runtara", rev = "56e2c934469e5ee13cce803cdb4695c8506de898" }
+runtara-executor = { git = "https://github.com/runtarahq/runtara", rev = "56e2c934469e5ee13cce803cdb4695c8506de898" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+
+[profile.release]
+strip = true

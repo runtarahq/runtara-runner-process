@@ -1,0 +1,76 @@
+# This repository is public: every job runs on GitHub-hosted runners, never
+# on self-hosted ones.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          components: rustfmt, clippy
+          cache: false
+      - uses: Swatinem/rust-cache@v2
+      - name: Pins agree
+        run: |
+          . ./revisions.env
+          test "$(grep -c "rev = \"${RUNTARA_REF}\"" Cargo.toml)" -eq 2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo build --release --locked
+      - name: It starts and says what it is
+        run: target/release/runtara-runner-process --version
+
+  # runtara's own executor end-to-end suites, with this runner in the
+  # executor's place, sandboxed (GitHub's Ubuntu runners have Landlock).
+  e2e:
+    runs-on: ubuntu-24.04
+    needs: check
+    services:
+      postgres:
+        # runtara-server's migrations need pgvector.
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upstream revision
+        run: grep -E '^[A-Z_]+=' revisions.env >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          repository: runtarahq/runtara
+          ref: ${{ env.RUNTARA_REF }}
+          path: runtara
+          submodules: true
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          target: wasm32-wasip2
+          cache: false
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            runtara -> target
+      - run: cargo build --locked
+      - name: runtara's executor suites, on this runner
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          PGPASSWORD: postgres
+        run: e2e/test_with_runtara.sh runtara
