@@ -810,6 +810,7 @@ dependencies = [
  "time",
  "tokio",
  "tokio-rustls",
+ "tower",
  "tracing",
  "uuid",
  "zeroize",
