@@ -15,6 +15,9 @@ The runner speaks runtara's executor protocol. It tells each server it is
 here, takes the runs placed with it over mutual TLS, and serves only the
 tenants its server's placement groups give it.
 
+After a run ends it keeps what the guest wrote to standard error, for its
+server to read (`GET /v1/runs/{id}/stderr`).
+
 ## Run it
 
 It needs `runtara-run` from the same runtara revision, beside it or named by
@@ -40,6 +43,7 @@ RUNTARA_EXECUTOR_NAME=runner-1 \
 | `RUNTARA_EXECUTOR_ADVERTISE_URL` | Where the server reaches it, when not where its calls come from |
 | `RUNTARA_EXECUTOR_MAX_RUNS` | Runs at once (default 16) |
 | `RUNTARA_EXECUTOR_NAME` | Its name in the server's placement groups; unset, it serves every tenant in no group |
+| `RUNTARA_EXECUTOR_PULL` | `true`: it asks each server for its calls instead of listening for them, for a runner nothing can connect to (behind NAT, or a firewall that admits nothing in) |
 | `RUNTARA_EXECUTOR_RUN_BIN` | The `runtara-run` to start (default: beside this binary) |
 | `RUNTARA_EXECUTOR_NO_LANDLOCK` | `true` on a kernel without Landlock; seccomp still applies |
 | `RUNTARA_EXECUTOR_UNSANDBOXED` | `true` runs without any sandbox: development only |
