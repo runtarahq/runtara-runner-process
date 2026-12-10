@@ -740,7 +740,7 @@ source = "git+https://github.com/runtarahq/runtara-compiler?rev=4f457dd063c4a3e2
 [[package]]
 name = "runtara-executor"
 version = "0.0.0"
-source = "git+https://github.com/runtarahq/runtara?rev=56e2c934469e5ee13cce803cdb4695c8506de898#56e2c934469e5ee13cce803cdb4695c8506de898"
+source = "git+https://github.com/runtarahq/runtara?rev=ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a#ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a"
 dependencies = [
  "async-trait",
  "axum",
@@ -771,7 +771,7 @@ dependencies = [
 [[package]]
 name = "runtara-executor-protocol"
 version = "0.0.0"
-source = "git+https://github.com/runtarahq/runtara?rev=56e2c934469e5ee13cce803cdb4695c8506de898#56e2c934469e5ee13cce803cdb4695c8506de898"
+source = "git+https://github.com/runtarahq/runtara?rev=ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a#ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a"
 dependencies = [
  "serde",
 ]
@@ -790,7 +790,7 @@ dependencies = [
 [[package]]
 name = "runtara-runner-sdk"
 version = "0.0.0"
-source = "git+https://github.com/runtarahq/runtara?rev=56e2c934469e5ee13cce803cdb4695c8506de898#56e2c934469e5ee13cce803cdb4695c8506de898"
+source = "git+https://github.com/runtarahq/runtara?rev=ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a#ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a"
 dependencies = [
  "async-trait",
  "axum",
@@ -810,6 +810,7 @@ dependencies = [
  "time",
  "tokio",
  "tokio-rustls",
+ "tower",
  "tracing",
  "uuid",
  "zeroize",
@@ -818,7 +819,7 @@ dependencies = [
 [[package]]
 name = "runtara-workflow-api"
 version = "0.0.0"
-source = "git+https://github.com/runtarahq/runtara?rev=56e2c934469e5ee13cce803cdb4695c8506de898#56e2c934469e5ee13cce803cdb4695c8506de898"
+source = "git+https://github.com/runtarahq/runtara?rev=ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a#ae1fe6fe4f7c0d1cdf5fbeb307e0180faf187e2a"
 dependencies = [
  "runtara-durable-keys",
  "serde",

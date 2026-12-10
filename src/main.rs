@@ -15,7 +15,8 @@
 //! runtara-runner-process
 //!     serve, configured by RUNTARA_EXECUTOR_SERVER_URL, RUNTARA_EXECUTOR_TLS_DIR,
 //!     RUNTARA_EXECUTOR_STATE_DIR, RUNTARA_EXECUTOR_LISTEN, RUNTARA_EXECUTOR_ADVERTISE_URL,
-//!     RUNTARA_EXECUTOR_MAX_RUNS, RUNTARA_EXECUTOR_NAME, RUNTARA_EXECUTOR_RUN_BIN
+//!     RUNTARA_EXECUTOR_MAX_RUNS, RUNTARA_EXECUTOR_NAME, RUNTARA_EXECUTOR_RUN_BIN,
+//!     RUNTARA_EXECUTOR_PULL
 //! ```
 //!
 //! It refuses to start where the sandbox does not hold (`runtara-run
@@ -52,6 +53,7 @@ async fn serve() -> Result<(), String> {
             advertise_url: config.advertise_url.clone(),
             max_runs: config.max_runs,
             name: config.name.clone(),
+            pull: config.pull,
         },
         launcher,
     )
@@ -61,6 +63,7 @@ async fn serve() -> Result<(), String> {
         max_runs = config.max_runs,
         server = %config.server_url,
         name = ?config.name,
+        pull = config.pull,
         "runtara-runner-process listening"
     );
     let registrar = node.registrar();

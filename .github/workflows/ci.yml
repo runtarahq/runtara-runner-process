@@ -74,3 +74,10 @@ jobs:
           POSTGRES_PASSWORD: postgres
           PGPASSWORD: postgres
         run: e2e/test_with_runtara.sh runtara
+      - name: Keep the suites' logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-logs
+          path: /tmp/runtara_executor_runner_e2e_*
+          if-no-files-found: ignore
