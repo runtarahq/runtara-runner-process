@@ -50,6 +50,24 @@ RUNTARA_EXECUTOR_NAME=runner-1 \
 
 The image `ghcr.io/runtarahq/runtara-runner-process` carries both binaries.
 
+## Install
+
+Ready to run on Linux x86-64 (glibc 2.35 or newer: Ubuntu 22.04+, Debian 12+), no
+compile needed:
+- every push to main: `runtara-runner-process-<commit12>.tar.gz` on the rolling `dev`
+  pre-release;
+- every tag `vX.Y.Z`: the release `vX.Y.Z`, `runtara-runner-process-X.Y.Z.tar.gz`.
+
+Each has its `.sha256` and an attestation (`gh attestation verify`), and holds
+the runner and the `runtara-run` it starts, built from the same runtara, with
+`SHA256SUMS`.
+
+```sh
+gh release download dev -R runtarahq/runtara-runner-process -p 'runtara-runner-process-*.tar.gz*'
+sha256sum --check runtara-runner-process-*.tar.gz.sha256
+tar -xzf runtara-runner-process-*.tar.gz
+```
+
 ## Build
 
 ```sh
